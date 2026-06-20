@@ -10,7 +10,7 @@
 
 If you discover a security vulnerability in Restricted Section, please **do not open a public GitHub issue**. Instead, report it privately:
 
-**Email:** elijah.winter3@gmail.com  
+**Email:** contact@thewintershadow.com  
 **Subject line:** `[Security] Restricted Section — <brief description>`
 
 ### What to include

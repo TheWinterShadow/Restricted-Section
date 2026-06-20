@@ -13,7 +13,7 @@ icon: material/shield-lock
 
 ## Who we are
 
-Restricted Section is an iOS app developed by TheWinterShadow. Questions about this policy? Email [elijah.winter3@gmail.com](mailto:elijah.winter3@gmail.com).
+Restricted Section is an iOS app developed by TheWinterShadow. Questions about this policy? Email [contact@thewintershadow.com](mailto:contact@thewintershadow.com).
 
 ## Data we do not collect
 
@@ -64,4 +64,4 @@ If this policy changes, the updated version will be posted at this URL with a ne
 
 ## Contact
 
-Questions or concerns? Email [elijah.winter3@gmail.com](mailto:elijah.winter3@gmail.com).
+Questions or concerns? Email [contact@thewintershadow.com](mailto:contact@thewintershadow.com).
