@@ -46,7 +46,7 @@
 		A2205A680DEA4A16B6572EF3 /* BookDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookDetailView.swift; sourceTree = "<group>"; };
 		A719CADF8960281F22B2C89E /* StarRatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarRatingView.swift; sourceTree = "<group>"; };
 		AB5E70415D18F357F7F91333 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		B6163A5DB5335DDFFF3EB24F /* RestrictedSection.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RestrictedSection.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6163A5DB5335DDFFF3EB24F /* RestrictedSection.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RestrictedSection.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CDAECA884EDF2D1C62005CD6 /* SeriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeriesView.swift; sourceTree = "<group>"; };
 		DDC66343423F3FF77FC9E72A /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		DFF34A97BD1A9F6CE76065A1 /* RestrictedSectionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestrictedSectionApp.swift; sourceTree = "<group>"; };
@@ -168,8 +168,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = 7D0DDAE4F9B60691186876BF /* Build configuration list for PBXProject "RestrictedSection" */;
 			developmentRegion = en;
@@ -237,6 +235,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7VH47ZWV4T;
 				INFOPLIST_FILE = RestrictedSection/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -378,6 +377,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7VH47ZWV4T;
 				INFOPLIST_FILE = RestrictedSection/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
