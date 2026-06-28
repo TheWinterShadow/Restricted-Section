@@ -71,7 +71,7 @@ struct CheckView: View {
     private var ownedResult: some View {
         VStack(spacing: 20) {
             if let book = checkedBook {
-                CoverImage(url: book.coverURL, title: book.title)
+                CoverImage(url: book.coverURL, title: book.title, localPath: book.localCoverPath)
                     .frame(width: 90)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     .shadow(radius: 6)

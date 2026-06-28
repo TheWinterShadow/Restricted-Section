@@ -69,6 +69,8 @@ struct ScanView: View {
             notFoundCard
         case .error:
             errorCard
+        case .manualBookEntry:
+            manualBookEntryCard
         }
     }
 
@@ -225,6 +227,10 @@ struct ScanView: View {
 
     private func alreadyOwnedCard(book: Book) -> some View {
         VStack(spacing: 14) {
+            CoverImage(url: book.coverURL, title: book.title, localPath: book.localCoverPath)
+                .frame(width: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+                .shadow(radius: 4)
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 44))
                 .foregroundStyle(.green)
@@ -257,11 +263,146 @@ struct ScanView: View {
                 Button("Scan Again") { viewModel.reset() }
                     .buttonStyle(.bordered)
                 Button("Type ISBN") { viewModel.beginManualEntry() }
+                    .buttonStyle(.bordered)
+                Button("Add Manually") { viewModel.beginManualBookEntry() }
                     .buttonStyle(.borderedProminent)
             }
         }
         .padding(28)
         .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+        .cornerRadius(20, corners: [.topLeft, .topRight])
+    }
+
+    private var manualBookEntryCard: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Add Book Manually")
+                        .font(.headline)
+                    Text("ISBN \(viewModel.scannedISBN.isEmpty ? viewModel.manualISBN : viewModel.scannedISBN)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                VStack(alignment: .leading, spacing: 16) {
+                    LabeledField(label: "Title *") {
+                        TextField("Required", text: Binding(
+                            get: { viewModel.manualTitle },
+                            set: { viewModel.manualTitle = $0 }
+                        ))
+                        .textFieldStyle(.roundedBorder)
+                    }
+
+                    LabeledField(label: "Subtitle") {
+                        TextField("Optional", text: Binding(
+                            get: { viewModel.manualSubtitle },
+                            set: { viewModel.manualSubtitle = $0 }
+                        ))
+                        .textFieldStyle(.roundedBorder)
+                    }
+
+                    LabeledField(label: "Author(s)") {
+                        TextField("Comma-separated", text: Binding(
+                            get: { viewModel.manualAuthors },
+                            set: { viewModel.manualAuthors = $0 }
+                        ))
+                        .textFieldStyle(.roundedBorder)
+                    }
+
+                    HStack(spacing: 12) {
+                        LabeledField(label: "Publisher") {
+                            TextField("Optional", text: Binding(
+                                get: { viewModel.manualPublisher },
+                                set: { viewModel.manualPublisher = $0 }
+                            ))
+                            .textFieldStyle(.roundedBorder)
+                        }
+
+                        LabeledField(label: "Year") {
+                            TextField("YYYY", text: Binding(
+                                get: { viewModel.manualYear },
+                                set: { viewModel.manualYear = $0 }
+                            ))
+                            .textFieldStyle(.roundedBorder)
+                            .keyboardType(.numberPad)
+                            .frame(width: 72)
+                        }
+                    }
+
+                    LabeledField(label: "Pages") {
+                        TextField("Optional", text: Binding(
+                            get: { viewModel.manualPageCount },
+                            set: { viewModel.manualPageCount = $0 }
+                        ))
+                        .textFieldStyle(.roundedBorder)
+                        .keyboardType(.numberPad)
+                    }
+
+                    LabeledField(label: "Description") {
+                        ZStack(alignment: .topLeading) {
+                            TextEditor(text: Binding(
+                                get: { viewModel.manualDescription },
+                                set: { viewModel.manualDescription = $0 }
+                            ))
+                            .frame(minHeight: 80)
+                            .padding(4)
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.systemGray4)))
+                            if viewModel.manualDescription.isEmpty {
+                                Text("What's it about?")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.tertiary)
+                                    .padding(.leading, 8)
+                                    .padding(.top, 12)
+                                    .allowsHitTesting(false)
+                            }
+                        }
+                    }
+
+                    Divider()
+
+                    LabeledField(label: "Status") {
+                        Picker("Status", selection: Binding(
+                            get: { viewModel.selectedStatus },
+                            set: { viewModel.selectedStatus = $0 }
+                        )) {
+                            ForEach(ReadingStatus.allCases) { status in
+                                Label(status.label, systemImage: status.systemImage).tag(status)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
+                    LabeledField(label: "Series (optional)") {
+                        HStack {
+                            TextField("Series name", text: Binding(
+                                get: { viewModel.seriesName },
+                                set: { viewModel.seriesName = $0 }
+                            ))
+                            .textFieldStyle(.roundedBorder)
+                            TextField("#", text: Binding(
+                                get: { viewModel.seriesVolume },
+                                set: { viewModel.seriesVolume = $0 }
+                            ))
+                            .textFieldStyle(.roundedBorder)
+                            .frame(width: 56)
+                            .keyboardType(.numberPad)
+                        }
+                    }
+                }
+
+                HStack {
+                    Button("Cancel") { viewModel.reset() }
+                        .buttonStyle(.bordered)
+                    Spacer()
+                    Button("Add to Library") { viewModel.addManualBook(context: modelContext) }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(viewModel.manualTitle.isEmpty)
+                }
+            }
+            .padding()
+        }
+        .frame(maxHeight: 560)
         .background(.regularMaterial)
         .cornerRadius(20, corners: [.topLeft, .topRight])
     }

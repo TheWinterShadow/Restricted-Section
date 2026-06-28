@@ -15,6 +15,7 @@
 		350D133DE5A751F6E2B3CF8F /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DAAEE8B8C08A8DD50907EB1 /* LibraryViewModel.swift */; };
 		37D7C86DA94CCAC011571459 /* StarRatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A719CADF8960281F22B2C89E /* StarRatingView.swift */; };
 		389341C8D57DA653C90B3599 /* ScanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89E7966F26D0AA1EF778D7D7 /* ScanViewModel.swift */; };
+		49781A198A0F098BFF15D2F6 /* CoverCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F640C3AB2161C1465D3193 /* CoverCache.swift */; };
 		49C8CF746AC2F017D3DFE397 /* Book.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EABD619F25A91FDF30BEAEA /* Book.swift */; };
 		4C1951046F330E35AF5C9767 /* BookLookupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A9F1EAE081FD6523F425F6E /* BookLookupService.swift */; };
 		57DF8C45BEEA5E1BF533D339 /* BookCoverCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83ECEBD71794A9BA966526D2 /* BookCoverCard.swift */; };
@@ -24,6 +25,7 @@
 		CDA249D8A8D2E2BBC1F5CC72 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB5E70415D18F357F7F91333 /* Assets.xcassets */; };
 		DB73795FD8EF53C952750CB8 /* SeriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDAECA884EDF2D1C62005CD6 /* SeriesView.swift */; };
 		EA86ABFB5C9154BB386D0A61 /* CheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 317C140300F81F273DCFDC67 /* CheckView.swift */; };
+		F518BBCE31B702849C936D4F /* BackfillService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D29126BA62D673B5778CC06 /* BackfillService.swift */; };
 		FA092F7DB3505CB5CB0FF55B /* BookMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2605858797BA2CC54F550A /* BookMetadata.swift */; };
 /* End PBXBuildFile section */
 
@@ -35,6 +37,7 @@
 		4C2605858797BA2CC54F550A /* BookMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookMetadata.swift; sourceTree = "<group>"; };
 		4EABD619F25A91FDF30BEAEA /* Book.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Book.swift; sourceTree = "<group>"; };
 		57C869C4605BA123F2467239 /* ScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanView.swift; sourceTree = "<group>"; };
+		5D29126BA62D673B5778CC06 /* BackfillService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackfillService.swift; sourceTree = "<group>"; };
 		6A9F1EAE081FD6523F425F6E /* BookLookupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookLookupService.swift; sourceTree = "<group>"; };
 		6DAAEE8B8C08A8DD50907EB1 /* LibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModel.swift; sourceTree = "<group>"; };
 		83ECEBD71794A9BA966526D2 /* BookCoverCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookCoverCard.swift; sourceTree = "<group>"; };
@@ -43,11 +46,12 @@
 		A2205A680DEA4A16B6572EF3 /* BookDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookDetailView.swift; sourceTree = "<group>"; };
 		A719CADF8960281F22B2C89E /* StarRatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarRatingView.swift; sourceTree = "<group>"; };
 		AB5E70415D18F357F7F91333 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		B6163A5DB5335DDFFF3EB24F /* RestrictedSection.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RestrictedSection.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6163A5DB5335DDFFF3EB24F /* RestrictedSection.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RestrictedSection.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CDAECA884EDF2D1C62005CD6 /* SeriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeriesView.swift; sourceTree = "<group>"; };
 		DDC66343423F3FF77FC9E72A /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		DFF34A97BD1A9F6CE76065A1 /* RestrictedSectionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestrictedSectionApp.swift; sourceTree = "<group>"; };
 		F3DF8F415CDA7F2898449400 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F8F640C3AB2161C1465D3193 /* CoverCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverCache.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -118,7 +122,9 @@
 		99CF256AFF9B1E5126751D47 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				5D29126BA62D673B5778CC06 /* BackfillService.swift */,
 				6A9F1EAE081FD6523F425F6E /* BookLookupService.swift */,
+				F8F640C3AB2161C1465D3193 /* CoverCache.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -162,6 +168,8 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = 7D0DDAE4F9B60691186876BF /* Build configuration list for PBXProject "RestrictedSection" */;
 			developmentRegion = en;
@@ -198,6 +206,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F518BBCE31B702849C936D4F /* BackfillService.swift in Sources */,
 				49C8CF746AC2F017D3DFE397 /* Book.swift in Sources */,
 				57DF8C45BEEA5E1BF533D339 /* BookCoverCard.swift in Sources */,
 				167C9839C074F6CEBBC08EDF /* BookDetailView.swift in Sources */,
@@ -205,6 +214,7 @@
 				FA092F7DB3505CB5CB0FF55B /* BookMetadata.swift in Sources */,
 				EA86ABFB5C9154BB386D0A61 /* CheckView.swift in Sources */,
 				91F79232DFEBB332F5710617 /* ContentView.swift in Sources */,
+				49781A198A0F098BFF15D2F6 /* CoverCache.swift in Sources */,
 				120E28658C7644D72AC1CE62 /* LibraryView.swift in Sources */,
 				350D133DE5A751F6E2B3CF8F /* LibraryViewModel.swift in Sources */,
 				0CEE65A33DF1E525EEC402E5 /* ReadingStatus.swift in Sources */,
@@ -227,10 +237,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 7VH47ZWV4T;
 				INFOPLIST_FILE = RestrictedSection/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Restricted Section";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -238,11 +245,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.thegeekforge.restricted-section";
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -375,10 +378,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 7VH47ZWV4T;
 				INFOPLIST_FILE = RestrictedSection/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Restricted Section";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -386,11 +386,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.thegeekforge.restricted-section";
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};

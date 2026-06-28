@@ -52,7 +52,7 @@ struct SeriesView: View {
 
     private func seriesBookRow(_ book: Book) -> some View {
         HStack(spacing: 12) {
-            CoverImage(url: book.coverURL, title: book.title)
+            CoverImage(url: book.coverURL, title: book.title, localPath: book.localCoverPath)
                 .frame(width: 38, height: 57)
                 .clipShape(RoundedRectangle(cornerRadius: 4))
 
@@ -75,7 +75,7 @@ struct SeriesView: View {
 
     private func standaloneRow(_ book: Book) -> some View {
         HStack(spacing: 12) {
-            CoverImage(url: book.coverURL, title: book.title)
+            CoverImage(url: book.coverURL, title: book.title, localPath: book.localCoverPath)
                 .frame(width: 38, height: 57)
                 .clipShape(RoundedRectangle(cornerRadius: 4))
 

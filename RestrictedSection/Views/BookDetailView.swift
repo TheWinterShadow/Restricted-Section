@@ -17,6 +17,7 @@ struct BookDetailView: View {
 
                 VStack(alignment: .leading, spacing: 20) {
                     titleSection
+                    descriptionSection
                     Divider()
                     statusAndRating
                     Divider()
@@ -48,13 +49,18 @@ struct BookDetailView: View {
     // MARK: - Sections
 
     private var heroCover: some View {
-        CoverImage(url: book.coverURL, title: book.title)
+        CoverImage(url: book.coverURL, title: book.title, localPath: book.localCoverPath)
     }
 
     private var titleSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(book.title)
                 .font(.title2.bold())
+            if let subtitle = book.subtitle, !subtitle.isEmpty {
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
             if !book.authorDisplay.isEmpty {
                 Text(book.authorDisplay)
                     .font(.subheadline)
@@ -68,6 +74,24 @@ struct BookDetailView: View {
                     .background(Color.accentColor.opacity(0.15))
                     .foregroundStyle(Color.accentColor)
                     .clipShape(RoundedRectangle(cornerRadius: 4))
+            }
+        }
+    }
+
+    private var descriptionSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Description")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            if let description = book.bookDescription, !description.isEmpty {
+                Text(description)
+                    .font(.subheadline)
+                    .foregroundStyle(.primary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text("No description available")
+                    .font(.subheadline)
+                    .foregroundStyle(.tertiary)
             }
         }
     }
@@ -144,7 +168,7 @@ struct BookDetailView: View {
     }
 
     private var hasMetadata: Bool {
-        book.publisher != nil || book.publishedYear != nil || book.pageCount != nil
+        book.publisher != nil || book.publishedYear != nil || book.pageCount != nil || book.metadataSource != nil
     }
 
     private var metadataItems: [(String, String)] {
@@ -154,6 +178,7 @@ struct BookDetailView: View {
         if let pages = book.pageCount { items.append(("Pages", "\(pages)")) }
         items.append(("ISBN", book.isbn))
         items.append(("Added", book.dateAdded.formatted(date: .abbreviated, time: .omitted)))
+        if let source = book.metadataSource { items.append(("Source", source.rawValue)) }
         return items
     }
 

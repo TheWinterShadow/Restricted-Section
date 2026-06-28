@@ -10,6 +10,13 @@ actor BookLookupService {
         return try? await lookupOpenLibrary(isbn: isbn)
     }
 
+    // MARK: - Helpers
+
+    private func stripHTML(_ html: String) -> String {
+        html.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     // MARK: - Google Books
 
     private func lookupGoogleBooks(isbn: String) async throws -> BookMetadata? {
@@ -30,17 +37,22 @@ actor BookLookupService {
             year = Int(dateStr.prefix(4))
         }
 
+        let description = info.description.map { stripHTML($0) }
+
         return BookMetadata(
             isbn: isbn,
             title: info.title ?? "Unknown Title",
+            subtitle: info.subtitle,
             authors: info.authors ?? [],
             coverURL: coverURL,
+            bookDescription: description,
             series: nil,
             seriesVolume: nil,
             publisher: info.publisher,
             publishedYear: year,
             pageCount: info.pageCount,
-            genres: info.categories ?? []
+            genres: info.categories ?? [],
+            source: .googleBooks
         )
     }
 
@@ -74,67 +86,96 @@ actor BookLookupService {
             }
         }
 
+        let description = book.description?.text.trimmingCharacters(in: .whitespacesAndNewlines)
+
         return BookMetadata(
             isbn: isbn,
             title: book.title ?? "Unknown Title",
+            subtitle: book.subtitle,
             authors: authorNames,
             coverURL: coverURL,
+            bookDescription: description?.isEmpty == true ? nil : description,
             series: nil,
             seriesVolume: nil,
             publisher: book.publishers?.first,
             publishedYear: year,
             pageCount: book.numberOfPages,
-            genres: book.subjects.map { Array($0.prefix(3)) } ?? []
+            genres: book.subjects.map { Array($0.prefix(3)) } ?? [],
+            source: .openLibrary
         )
     }
 }
 
 // MARK: - Google Books response types
 
-private struct GoogleBooksResponse: Codable {
+private struct GoogleBooksResponse: Decodable {
     let items: [GoogleBooksItem]?
 }
 
-private struct GoogleBooksItem: Codable {
+private struct GoogleBooksItem: Decodable {
     let volumeInfo: VolumeInfo
 }
 
-private struct VolumeInfo: Codable {
+private struct VolumeInfo: Decodable {
     let title: String?
+    let subtitle: String?
     let authors: [String]?
     let publisher: String?
     let publishedDate: String?
+    let description: String?
     let pageCount: Int?
     let categories: [String]?
     let imageLinks: ImageLinks?
 }
 
-private struct ImageLinks: Codable {
+private struct ImageLinks: Decodable {
     let thumbnail: String?
 }
 
 // MARK: - Open Library response types
 
-private struct OpenLibraryBook: Codable {
+private struct OpenLibraryBook: Decodable {
     let title: String?
+    let subtitle: String?
     let authors: [AuthorKey]?
     let publishers: [String]?
     let publishDate: String?
     let numberOfPages: Int?
     let covers: [Int]?
     let subjects: [String]?
+    let description: OpenLibraryText?
 
     enum CodingKeys: String, CodingKey {
-        case title, authors, publishers, covers, subjects
+        case title, subtitle, authors, publishers, covers, subjects, description
         case publishDate = "publish_date"
         case numberOfPages = "number_of_pages"
     }
 }
 
-private struct AuthorKey: Codable {
+private enum OpenLibraryText: Decodable {
+    case plain(String)
+    case typed(String)
+
+    init(from decoder: Decoder) throws {
+        if let str = try? decoder.singleValueContainer().decode(String.self) {
+            self = .plain(str)
+        } else {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self = .typed(try container.decode(String.self, forKey: .value))
+        }
+    }
+
+    enum CodingKeys: String, CodingKey { case value }
+
+    var text: String {
+        switch self { case .plain(let s), .typed(let s): return s }
+    }
+}
+
+private struct AuthorKey: Decodable {
     let key: String
 }
 
-private struct OpenLibraryAuthor: Codable {
+private struct OpenLibraryAuthor: Decodable {
     let name: String
 }
